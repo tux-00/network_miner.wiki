@@ -7,7 +7,6 @@ Network Miner generates a network map by sending SNMP requests (LLDP/CDP/EDP).
 - [Installation](#installation)
 - [Dependencies](#dependencies)
 - [Files](#files)
-- [How to use](#how-to-use)
 - [Test files](#test-files)
 - [Technical details](#technical-details)
 - [Roadmap](#roadmap)
@@ -51,11 +50,6 @@ Four files are important.
 * [data_mining.php](data_mining.php): functions to get data from SNMP devices with CDP/EDP enabled
 * [functions.js](functions.js): get events and display the network map
 * [custom.css](custom.css): custom css for bootstrap, typeahead and D3.js
-
-# How to use
-* EDP/CDP need to be enabled on your SNMP devices.
-* Edit [data_mining.php](data_mining.php) and set an hostname (or ip address) and the dig level at this line:  `recursive_search('eswctb08ma', 9);`
-* Run index.php on your web browser.
 
 # Test files
 You can test Network Miner without the appropriate environment.
