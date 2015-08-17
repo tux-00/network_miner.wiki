@@ -1,7 +1,7 @@
 # Network Miner
 Network Miner generates a network map by sending SNMP requests (LLDP/CDP/EDP).
 
-![D3.js display](http://i.imgur.com/kFvCZty.png)
+![D3.js display](http://i.imgur.com/RkQj2EF.png)
 
 ## Table of contents:
 - [Installation](#installation)
@@ -13,17 +13,24 @@ Network Miner generates a network map by sending SNMP requests (LLDP/CDP/EDP).
 - [Roadmap](#roadmap)
 
 # Installation
-Clone this repository :
+* LLDP, EDP or CDP need to be enabled on your SNMP devices.
+* You need a web server with the php snmp plugin/package enabled.
+
+* Clone this repository into your sites location (e.g. /var/www/) :
 
 `git clone https://github.com/tux-00/network_miner.git`
 
-Download dependencies :
+* Download dependencies :
 
 `cd network_miner`
 
 `bower install`
 
 Check [bower.io](http://bower.io/) website for more informations about Bower.
+
+* Edit [data_mining.php](data_mining.php) and set the first hostname (or ip address) to scan at this line: `$FIRST_DEVICE = 'test';` and the dig level at this line (second parameter): `recursive_search($FIRST_DEVICE, 1);`
+
+* Run index.php in your web browser.
 
 # Dependencies
 The following libs are needed to run Network Miner.
@@ -32,6 +39,7 @@ The following libs are needed to run Network Miner.
 * [jQuery-ui](https://jqueryui.com/)
 * [D3.js](https://github.com/mbostock/d3)
 * [Bootstrap3](http://getbootstrap.com/)
+* [Bootstrap-select](https://github.com/silviomoreto/bootstrap-select)
 * [typeahead.js](https://github.com/twitter/typeahead.js/)
 
 Use `bower install` to install dependencies.
@@ -54,12 +62,13 @@ You can test Network Miner without the appropriate environment.
 
 To test Network Miner, you need first to copy the content of a json example data file (located in [test/data/](test/data/)) to your *data* directory.
 
-Once the file is copied you need to comment this line to avoid overwrite on *snmp_data.json*: 
+Once the file is copied you need to comment these lines to avoid the scan and the overwrite of the data on *snmp_data.json*: 
 ```
+recursive_search($FIRST_DEVICE, 1);
+
 file_put_contents('./data/snmp_data.json', json_encode(array('nodes' => $nodes, 
  'links' => $links)),
  LOCK_EX);
-```
 
 **JSON data faker**
 
@@ -101,6 +110,7 @@ JSON data structure:
 ```
 
 # Roadmap
+* Get SNMP informations from a specific device
 * Autorefresh map data
 * Save maps as PDF, PNG ...
 * Icinga plugin
