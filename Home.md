@@ -3,6 +3,8 @@ Network Miner generates a network map by sending SNMP requests (LLDP/CDP/EDP).
 
 ![D3.js display](http://i.imgur.com/RkQj2EF.png)
 
+Do not hesitate to send your issues [here](https://github.com/tux-00/network_miner/issues).
+
 ## Table of contents:
 - [Installation](#installation)
 - [Dependencies](#dependencies)
@@ -26,14 +28,6 @@ Network Miner generates a network map by sending SNMP requests (LLDP/CDP/EDP).
 `bower install`
 
 Check [bower.io](http://bower.io/) website for more informations about Bower.
-
-* Edit [data_mining.php](data_mining.php) and set the first hostname (or ip address) to scan at this line:
-
-`$FIRST_DEVICE = 'test';`
-
-and the dig level at this line (second parameter):
-
-`recursive_search($FIRST_DEVICE, 1);`
 
 * Run index.php in your web browser.
 
@@ -82,6 +76,9 @@ Just put the script at your json files location and execute it: `python json_dat
 The script will scan the current folder, find the json files and replace device names.
 
 # Technical details
+[Link Layer Discovery Protocol (LLDP)](https://en.wikipedia.org/wiki/Link_Layer_Discovery_Protocol):
+> The Link Layer Discovery Protocol (LLDP) is a vendor-neutral link layer protocol in the Internet Protocol Suite used by network devices for advertising their identity, capabilities, and neighbors on an IEEE 802 local area network, principally wired Ethernet.
+
 [Cisco Discovery Protocol (CDP)](https://en.wikipedia.org/wiki/Cisco_Discovery_Protocol):
 > The Cisco Discovery Protocol (CDP) is a proprietary Data Link Layer protocol developed by Cisco Systems. It is used to share information about other directly connected Cisco equipment, such as the operating system version and IP address.
 
