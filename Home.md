@@ -14,8 +14,16 @@ Do not hesitate to send your issues [here](https://github.com/tux-00/network_min
 - [Roadmap](#roadmap)
 
 # Installation
+
+**Prerequisite**
+
 * LLDP, EDP or CDP need to be enabled on your SNMP devices.
+
 * You need a web server with the php snmp plugin/package enabled.
+
+* SNMP SysName need to be matching with a DNS record.
+
+**Installation**
 
 * Clone this repository into your sites location (e.g. /var/www/) :
 
@@ -27,7 +35,7 @@ Do not hesitate to send your issues [here](https://github.com/tux-00/network_min
 
 `bower install`
 
-Check [bower.io](http://bower.io/) website for more informations about Bower.
+Refer to [bower.io](http://bower.io/) for informations about installation.
 
 * Run index.php in your web browser.
 
